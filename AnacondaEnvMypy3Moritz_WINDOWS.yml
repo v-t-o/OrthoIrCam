@@ -1,0 +1,84 @@
+name: mypy3
+channels:
+  - conda-forge
+  - defaults
+
+dependencies:
+  - python=3.9.1
+  - pip=21.0.1
+  - setuptools=49.6.0
+  - wheel=0.36.2
+
+  # core python scientific
+  - numpy=1.19.5
+  - scipy=1.6.0
+  - pandas=1.2.1
+  - scikit-learn=0.24.1
+  - scikit-image=0.18.1
+  - matplotlib=3.3.3
+  - pillow=8.1.2
+  - imageio=2.9.0
+  - imagecodecs=2021.3.31
+  - tifffile=2021.4.8
+  - pywavelets=1.1.1
+
+  # geo / spatial python wrappers
+  - shapely=1.7.1
+  - pyproj=2.6.1.post1
+  - pyshp=2.1.3
+  - simplekml=1.3.5
+  - netcdf4=1.5.5.1
+  - basemap=1.2.2
+  - basemap-data-hires=1.2.2
+
+  # utilities
+  - requests=2.25.1
+  - urllib3=1.26.4
+  - tqdm=4.60.0
+  - networkx=2.5
+  - lxml=4.6.2
+  - click=7.1.2
+  - cloudpickle=1.6.0
+  - cytoolz=0.11.0
+  - joblib=1.0.1
+  - psutil=5.8.0
+  - packaging=20.9
+  - pooch=1.3.0
+  - threadpoolctl=2.1.0
+
+  # interactive / notebook helpers
+  - ipython=7.21.0
+  - traitlets=5.0.5
+  - prompt-toolkit=3.0.18
+  - pygments=2.8.1
+  - python-dateutil=2.8.1
+  - pytz=2021.1
+  - tornado=6.1
+  - jedi=0.17.2
+  - parso=0.7.1
+  - pickleshare=0.7.5
+  - wcwidth=0.2.5
+  - backcall=0.2.0
+
+  # templating / misc python
+  - jinja2=2.11.3
+  - markupsafe=1.1.1
+  - decorator=5.0.7
+  - future=0.18.2
+  - six=1.15.0
+  - typing_extensions=3.7.4.3
+  - pyparsing=2.4.7
+  - pycparser=2.20
+  - chardet=4.0.0
+  - idna=2.10
+  - pysocks=1.7.1
+
+  # missed ones that I added manually
+  - libffi=3.3
+  - gdal=3.1.4
+  - fastkml=0.11
+
+  - pip:
+      - asciitable
+      - num2tex
+      - transformations

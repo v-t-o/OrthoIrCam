@@ -1,0 +1,50 @@
+###################### NOTES FOR WINDOWS USE ####################
+# Download Ronan's OpenCV tar file using the link in his git repo (https://github.com/3dfirelab/OrthoIrCam/tree/main)
+# Save and extract all files
+# Install Build Tools for Visual Studio from Microsoft website
+	# When installing, select only "Desktop Development with C++"
+# After installation, in VS Installer, click "Modify" on the VS Build Tools
+	# Individual Components -> search "v142" -> install MSVC v142 ... x64/x86 build tools
+# Close Installer and open Command Prompt for VS
+# Navigate to untarred "opencv" folder (e.g. "cd C:\Users\oneil\Documents\Uni\Canyons\Python\OrthoIrCam\Opencv_343\opencv")
+# run the below code in Command Prompt for VS (look out for the two lines which must be modified!!)
+# nb: a lot of these "BUILD_XXX=OFF" lines are probably overkill
+##################################
+
+mkdir build
+cd build
+
+cmake .. -G "Visual Studio 17 2022" -T v142 -A x64 ^
+-D CMAKE_POLICY_VERSION_MINIMUM=3.5 ^
+-D CMAKE_CXX_STANDARD=14 ^
+-D WITH_OPENEXR=OFF ^
+-D BUILD_opencv_world=OFF ^
+-D BUILD_TESTS=OFF ^
+-D BUILD_PERF_TESTS=OFF ^
+-D BUILD_DOCS=OFF ^
+-D BUILD_EXAMPLES=OFF ^
+-D BUILD_JAVA=OFF ^
+-D BUILD_opencv_python3=ON ^
+-D PYTHON3_EXECUTABLE="C:\Users\oneil\anaconda3\envs\mypy3\python.exe" ^    		#Update this path to match your env
+-D PYTHON3_PACKAGES_PATH="C:\Users\oneil\anaconda3\envs\mypy3\Lib\site-packages" ^	#Update this path to match your env 
+-D WITH_CUDA=OFF ^
+-D WITH_OPENCL=OFF ^
+-D WITH_FFMPEG=OFF ^
+-D WITH_IPP=OFF ^
+-D WITH_MSMF=OFF ^
+-D BUILD_OPENEXR=OFF ^
+-D BUILD_TIFF=OFF ^
+-D BUILD_JPEG=OFF ^
+-D BUILD_PNG=OFF ^
+-D BUILD_ZLIB=OFF
+
+cmake --build . --config Release
+
+####################### MORE STEPS #####################
+# You now need to copy the "cv2.cp39-win_amd64.pyd" file into your environment folder. For me, this code works when pasted into any command prompt (update both file paths)
+######
+copy C:\Users\oneil\Documents\Uni\Canyons\Python\OrthoIrCam\Opencv_343\opencv\build\lib\python3\Release\cv2.cp39-win_amd64.pyd C:\Users\oneil\anaconda3\envs\mypy3\Lib\site-packages\
+######
+
+
+

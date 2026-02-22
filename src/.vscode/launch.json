@@ -1,0 +1,18 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug driver.py",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/driver.py",
+            "args": [
+                "-i", "Ngarkat",
+                "-m", "lwir",
+                "-s", "False"
+            ],
+            "console": "integratedTerminal",
+            "justMyCode": false
+        }
+    ]
+}
